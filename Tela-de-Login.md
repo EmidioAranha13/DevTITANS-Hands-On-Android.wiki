@@ -22,7 +22,7 @@ Foi criado um composable para a página login composta pelos seguintes component
 
 Segue abaixo screenshots da preview e da emulação:
 
-Preview:
+Preview:https://github.com/user-attachments/assets/8e7a78fb-4ee7-4a87-8757-8a522e28c1db
 
 
    
