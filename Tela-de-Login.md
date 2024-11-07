@@ -21,7 +21,8 @@ Foi criado um composable para a página login composta pelos seguintes component
      - Button
 
 Segue abaixo screenshots da preview e da emulação:
-![preview](https://github.com/user-attachments/assets/0388560a-e772-4bd8-8206-fb5372c146cd)
+![Login1](https://github.com/user-attachments/assets/dc4c9cd1-211f-4f85-814a-2106081fc769)
+![login2](https://github.com/user-attachments/assets/f05b0606-23df-4c84-877f-eb007285112e)
 
 
    
