@@ -1,15 +1,24 @@
+# Objetivos
+A tela de login deve ler os estados atuais de login e senha e mostrar uma mensagem de erro caso seja inserido o login/senha errado.
+
 # Responsáveis
 Responsável 1: Lahis Almeida
-* Criou uma função no ViewModel que verifica as credenciais no momento que o botão "Enviar" é apertado;
-* Exibiu um Toast com a mensagem "Login/Senha invalidos" caso as credenciais não estejam certas.
+
+```
+- Criou uma função no ViewModel que verifica as credenciais no momento que o botão "Enviar" é apertado
+- Exibiu um Toast com a mensagem "Login/Senha invalidos" caso as credenciais não estejam certas.
+```
 
 Responsável 2 : Emídio Aranha
-* Chamou a função de navegação para a tela "List" caso as credenciais estejam certas;
-* Mergiou brach `auth` com as alterações anteriores (branch `master`).
+```
+Chamou a função de navegação para a tela "List" caso as credenciais estejam certas
+Mergiou brach `auth` com as alterações anteriores (branch `master`)
+```
 
 # Etapas de Desenvolvimento da Atividade
 
 ## Criação de função no ViewModel que verifica as credenciais de login
+
 
 ## Exibição de feedback de crendenciais (Toast)
 
