@@ -5,3 +5,5 @@ Colaboradores:
  - Lahis Almeida
  - Igor Carvalho
  - Mateus Pantoja
+ - Thiago Wesley
+
