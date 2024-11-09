@@ -1,4 +1,3 @@
-
 # 6.2 Lista Navegação
 Responsável: Igor Carvalho
 
@@ -38,6 +37,8 @@ fun List_screen(
     ListView(listViewModel, navigateToEdit)
 }
 ```
+
+![Peek 2024-11-09 15-20](https://github.com/user-attachments/assets/5c720245-6605-4020-b73d-689741d28247)
 
 ## Dificuladades
 - Entender como funciona o NavHost e como iria ocorrer a chamada de uma tela para outra
