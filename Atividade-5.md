@@ -31,6 +31,10 @@ fun ListView(
     }
 }
 ```
+![image](https://github.com/user-attachments/assets/be69d830-8b05-4f87-9339-bdc5510ebd7a)
+![image](https://github.com/user-attachments/assets/25c6ae2a-188d-408b-8491-77cb0fc53602)
+
+
 ## Dificuldades
 
  - Entender o funcionamento dos Composables e como chamar um Composable dentro do outro.
