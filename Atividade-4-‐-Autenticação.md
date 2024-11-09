@@ -20,7 +20,7 @@ Mergiou brach `auth` com as alterações anteriores (branch `master`)
 
 ## Criação de função no ViewModel que verifica as credenciais de login
 
-Para execução desta atividade, o arquivo da view ```PreferencesViewModel`` foi modificado para:
+Para execução desta atividade, o arquivo da view ``PreferencesViewModel`` foi modificado para:
 
 ```
 
