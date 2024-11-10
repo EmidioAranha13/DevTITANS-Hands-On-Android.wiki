@@ -192,8 +192,9 @@ A Implementação da mudança do titulo é feita em:
                 )
 ```
 
-Como resultado temos:
+Como resultado temos:<br>
 ![image](https://github.com/user-attachments/assets/b5a2a39d-0295-4691-8375-bb68711aeaa5)
 
-Responsavel por essas Atividades:
+Responsável por essas Atividades:
+* Mateus Pantoja
 
