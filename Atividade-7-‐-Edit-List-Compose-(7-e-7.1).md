@@ -1,4 +1,3 @@
-Responsável: Mateus Pantoja
 # Editlist Compose
 
 Obtenção do Contexto com LocalContext.current:
@@ -93,8 +92,108 @@ Se todos os campos estiverem vazios, um Toast é exibido usando Toast.makeText e
 Aqui o resultado:<br>
 ![image](https://github.com/user-attachments/assets/23c78014-4623-497b-a25b-5f8934d3cc62)
 
+# EditList Navegação
+## AppState
+O EditList é um objeto de tela (ou "screen") dentro de uma aplicação utilizando o Jetpack Compose e o sistema de navegação do Android. O EditList é uma das telas serializáveis definidas na sealed class Screen, onde cada tela representa um destino diferente na navegação do app. No caso do EditList, ele recebe um objeto PasswordInfo como parâmetro, representando as informações necessárias para editar uma senha.
 
+Definição de EditList na sealed class Screen:
 
+```
+@Serializable
+data class EditList(
+    val password: PasswordInfo
+);
+```
 
+EditList é um objeto serializável que armazena uma instância de PasswordInfo. A serialização (@Serializable) permite que esse objeto seja convertido para JSON, tornando-o adequado para ser passado através de navegação e, eventualmente, persistido, se necessário.
+Função navigateToEditList no estado do app (JetcasterAppState):
 
+```
+fun navigateToEditList(password: PasswordInfo) {
+    navController.navigate(Screen.EditList(password = password))
+}
+```
+Essa função navega para a tela EditList. Ela utiliza o NavHostController (navController) para navegar para o destino EditList, incluindo password como parâmetro de navegação.
+A navegação neste caso é dinâmica, pois é passada uma instância de PasswordInfo que, presumivelmente, contém detalhes que serão usados na tela EditList.
+
+## NavHost
+Tela EditList:
+Esta rota define a navegação para a tela EditList, que recebe um objeto PasswordInfo como argumento.
+typeMap é usado para mapear PasswordInfo para um tipo parcelável (parcelableType<PasswordInfo>()). Isso permite que o objeto PasswordInfo seja passado entre telas no Android, que exige serialização para garantir que os dados sejam transportáveis.
+args é obtido usando toRoute<Screen.EditList>(), que converte o back stack entry em argumentos que EditList pode usar.
+```
+composable<Screen.EditList>(
+    typeMap = mapOf(typeOf<PasswordInfo>() to parcelableType<PasswordInfo>())
+) {
+    val args = it.toRoute<Screen.EditList>()
+    EditList(
+        args,
+        navigateBack = {},
+        savePassword = { password -> Unit }
+    )
+}
+```
+
+EditList aceita três parâmetros: 
+* args: que contém o objeto PasswordInfo para ser editado.
+* navigateBack: função que deve permitir voltar à tela anterior (aqui está vazia e pode ser implementada conforme necessário).
+* savePassword: função para salvar o PasswordInfo atualizado. No exemplo, é apenas uma função vazia ({ password -> Unit}), que pode ser configurada para salvar o estado da senha.
+
+## List
+Para chamar o Editlist para "Adicinar nova senha" é só chamar ele com campos vazios. Se quiser Chamar ele Para editar é só passar a passwordInfo.
+
+```
+fun ListView(
+    listViewModel: ListViewModel,
+    navigateToEdit: (password: PasswordInfo) -> Unit
+) {
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
+        floatingActionButton = {
+            AddButton(
+                onClick = {
+                    //Chamar o naviagteToEdit com campos do password vazios -> Add nova senha
+                    navigateToEdit(PasswordInfo(id = 0, name = "", login = "", password = "", notes = ""))
+                }
+            )
+        }
+    ) { padding ->
+        ListItemContent(
+            modifier = Modifier.padding(padding),
+            listState = listViewModel.listViewState
+        ) { passwordInfo ->
+            navigateToEdit(passwordInfo)
+        }
+    }
+}
+```
+A Implementação da mudança do titulo é feita em:
+```
+
+    Scaffold (
+        topBar = {
+            TopBarComponent()
+        },
+
+        content = { padding ->
+            Column (modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+            )
+            {
+                TitleScreen(
+                    if (args.password.name.isEmpty() && args.password.login.isEmpty() &&
+                    args.password.password.isEmpty() && args.password.notes.isEmpty()
+                    ) {
+                        "Adicionar nova senha"
+                    } else {
+                        "Editar Senha"
+                    }
+                )
+```
+
+Como resultado temos:
+![image](https://github.com/user-attachments/assets/b5a2a39d-0295-4691-8375-bb68711aeaa5)
+
+Responsavel por essas Atividades:
 
