@@ -38,30 +38,6 @@ Foi criado a seguinte classe para salvar os dados de login com as seguintes fun�
 
 ## Classe
 
-`package com.example.plaintext.ui.viewmodel
-
-import android.util.Log
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.createSavedStateHandle
-import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.plaintext.data.dao.PasswordDao
-import com.example.plaintext.data.model.Password
-import com.example.plaintext.data.model.PasswordInfo
-import com.example.plaintext.data.repository.LocalPasswordDBStore
-import com.example.plaintext.data.repository.PasswordDBStore
-import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.launch
-import javax.inject.Inject
-
 data class LoginViewState(
     val checked: Boolean = false,
     val login: String = "",
@@ -71,12 +47,9 @@ data class LoginViewState(
     val navigateToList: (name: String) -> Unit = {},
 )
 
-@HiltViewModel
-open class LoginViewModel @Inject constructor() : ViewModel() {
-    var loginState by mutableStateOf(LoginViewState())
-        private set
+## Funções 
 
-    fun onLoginChanged(login: String) {
+fun onLoginChanged(login: String) {
         loginState = loginState.copy(login = login)
     }
 
@@ -99,7 +72,7 @@ open class LoginViewModel @Inject constructor() : ViewModel() {
     fun resetState() {
         loginState = LoginViewState()
     }
-}`
+
 
 
 
