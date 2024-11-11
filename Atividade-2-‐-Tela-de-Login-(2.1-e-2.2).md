@@ -1,5 +1,11 @@
 Responsável: Emídio Aranha 
 
+#Objetivo
+
+Definir o layout do conteúdo principal da página de login com estruturas composable
+Definir uma preview
+
+#Feito
 Foi criado um composable para a página login composta pelos seguintes componentes na estruturação:
 
  - Column 
