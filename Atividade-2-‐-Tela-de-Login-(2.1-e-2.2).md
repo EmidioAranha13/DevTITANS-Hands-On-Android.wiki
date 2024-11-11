@@ -38,7 +38,6 @@ Foi criado a seguinte classe para salvar os dados de login com as seguintes fun�
 
 ## Classe
 ``
-`
 data class LoginViewState(
     val checked: Boolean = false,
     val login: String = "",
@@ -47,11 +46,10 @@ data class LoginViewState(
     val navigateToSettings: () -> Unit = {},
     val navigateToList: (name: String) -> Unit = {},
 )
-`
 ``
 
 ## Funções 
-
+``
 fun onLoginChanged(login: String) {
         loginState = loginState.copy(login = login)
     }
@@ -75,7 +73,7 @@ fun onLoginChanged(login: String) {
     fun resetState() {
         loginState = LoginViewState()
     }
-
+``
 
 
 
