@@ -1,6 +1,7 @@
-# 6.2 Lista Navegação
-### Responsável Pela lista (Atividades 5 & 6.2) : Igor Carvalho
 ### Responsável pelo Banco de dados (Atividades 6 & 6.1): Thiago Wesley
+### Responsável Pela lista (Atividades 6.2) : Igor Carvalho
+
+# 6.2 Lista Navegação
 
 ## Atividades
 
