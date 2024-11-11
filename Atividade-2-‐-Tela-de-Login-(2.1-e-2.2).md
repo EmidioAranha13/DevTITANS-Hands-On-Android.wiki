@@ -38,6 +38,7 @@ Foi criado a seguinte classe para salvar os dados de login com as seguintes fun√
 
 ## Classe
 
+`
 package com.example.plaintext.ui.viewmodel
 
 import android.util.Log
@@ -100,6 +101,8 @@ open class LoginViewModel @Inject constructor() : ViewModel() {
         loginState = LoginViewState()
     }
 }
+`
+
 
 
 
