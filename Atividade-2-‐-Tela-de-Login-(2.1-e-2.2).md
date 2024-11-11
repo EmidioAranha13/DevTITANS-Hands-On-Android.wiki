@@ -38,21 +38,16 @@ Foi criado a seguinte classe para salvar os dados de login com as seguintes fun�
 
 ## Classe
 ``
+
 data class LoginViewState(
-
     val checked: Boolean = false,
-
     val login: String = "",
-
     val password: String = "",
-
     val checkCredentials: (login: String, password: String) -> Boolean = { _, _ -> false },
-
     val navigateToSettings: () -> Unit = {},
-
     val navigateToList: (name: String) -> Unit = {},
-
 )
+
 ``
 
 ## Funções 
