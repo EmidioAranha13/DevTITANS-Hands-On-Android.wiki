@@ -37,7 +37,8 @@ Segue abaixo screenshots da preview e da emulação:
 Foi criado a seguinte classe para salvar os dados de login com as seguintes funções de controle
 
 ## Classe
-
+``
+`
 data class LoginViewState(
     val checked: Boolean = false,
     val login: String = "",
@@ -46,6 +47,8 @@ data class LoginViewState(
     val navigateToSettings: () -> Unit = {},
     val navigateToList: (name: String) -> Unit = {},
 )
+`
+``
 
 ## Funções 
 
